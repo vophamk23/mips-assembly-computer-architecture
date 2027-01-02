@@ -1,67 +1,73 @@
-# 📘 MIPS Assembly: IEEE 754 Floating-Point Adder
+# MIPS Assembly: Computer Architecture Projects
 
-**Học phần: Kiến trúc Máy tính (HCMUT) · Ngôn ngữ: MIPS Assembly · Trình mô phỏng: MARS 4.5**
+![MIPS](https://img.shields.io/badge/Assembly-MIPS32-03234B?style=flat-square)
+![Simulator](https://img.shields.io/badge/Simulator-MARS_4.5-1E3A5F?style=flat-square)
+![Tools](https://img.shields.io/badge/Helpers-Python_%7C_C%2B%2B_%7C_LaTeX-334155?style=flat-square)
 
-Kho lưu trữ được tổ chức thành **2 nhánh độc lập**:
-- **Nhánh [`assignment-ieee754-float-adder`](https://github.com/vophamk23/mips-assembly-computer-architecture/tree/assignment-ieee754-float-adder):** **Bài tập lớn (Assignment)** cộng hai số thực chuẩn IEEE 754 độ chính xác đơn (`32-bit`) bằng thao tác bit trên thanh ghi nguyên MIPS.
-- **Nhánh [`individual-monte-carlo`](https://github.com/vophamk23/mips-assembly-computer-architecture/tree/individual-monte-carlo):** **Bài tập cá nhân (BTCN)** ước lượng số $\pi$ bằng phương pháp Monte Carlo (`50.000` điểm, MIPS Assembly & C++) kèm báo cáo PDF.
+Coursework projects for **Computer Architecture** at **Ho Chi Minh City University of Technology (HCMUT)**, written in **MIPS Assembly** and simulated on **MARS 4.5** (`Mars45.jar`).
 
-## 📁 Cấu trúc thư mục (`assignment-ieee754-float-adder`)
+## Branches
 
+| Branch | Project | Key Contents |
+| :--- | :--- | :--- |
+| **`main`** | **IEEE 754 Single-Precision Float Adder** | Primary MIPS implementation, 25 binary test cases, Python helper tools, screenshots, and LaTeX technical report |
+| [`assignment-ieee754-float-adder`](https://github.com/vophamk23/mips-assembly-computer-architecture/tree/assignment-ieee754-float-adder) | Assignment snapshot | IEEE 754 float adder branch |
+| [`individual-monte-carlo`](https://github.com/vophamk23/mips-assembly-computer-architecture/tree/individual-monte-carlo) | **Monte Carlo Pi Estimation** | Individual task (`Estimate_Pi_MonteCarlo.asm`, `Estimate_Pi_MonteCarlo.cpp`, `Mn_2313946.asm`, `PI.txt`, prompt & PDF report) |
+
+## Project 1: IEEE 754 32-bit Floating-Point Adder (`main`)
+
+Implements addition of two IEEE 754 single-precision (`32-bit`) floating-point numbers using **integer bitwise operations** in MIPS Assembly, validated across **25 binary test inputs** (`FLOAT2.BIN`, `FLOAT2_TEST1.BIN` to `FLOAT2_TEST24.BIN`) with MARS execution captures and Instruction Counter screenshots.
+
+### Structure (`main`)
+
+```text
+├── ieee754-float-adder.asm        # Main MIPS program (32-bit IEEE 754 addition)
+├── generate-float-input.asm       # Generates binary float input files
+├── Mars45.jar                     # MARS 4.5 MIPS simulator
+├── test-inputs/                   # Binary test cases (FLOAT2*.BIN)
+├── images/                        # 25 testcase & Instruction Counter screenshots (53 PNGs)
+├── alternative-version/
+│   ├── ieee754-float-adder-v2.asm # Alternate MIPS implementation
+│   ├── test-inputs/               # Sample binary files
+│   └── input-tools/               # generate-input.asm, generate-float2-bin.py, ieee754-float-inspector.py
+├── report-latex/                  # Full LaTeX report source (bkthesis.sty, content/*.tex)
+├── assignment-prompt.pdf          # Assignment specification
+└── technical-report.pdf           # Compiled technical report
 ```
-mips-assembly-computer-architecture/
-├── ieee754-float-adder.asm        # Chương trình chính cộng 2 số thực IEEE 754
-├── generate-float-input.asm       # Mã ASM tạo file nhị phân đầu vào FLOAT25.BIN
-├── Mars45.jar                     # Trình mô phỏng MARS 4.5
-├── test-inputs/                   # Bộ testcase nhị phân FLOAT2*.BIN
-├── images/                        # Ảnh kết quả chạy 25 testcase & Instruction Counter
-├── alternative-version/           # Phiên bản thử nghiệm & script Python sinh/kiểm tra BIN
-│   ├── ieee754-float-adder-v2.asm
-│   ├── test-inputs/
-│   └── input-tools/
-│       ├── generate-input.asm
-│       ├── generate-float2-bin.py
-│       └── ieee754-float-inspector.py
-├── report-latex/                  # Mã nguồn LaTeX báo cáo kỹ thuật BTL
-├── assignment-prompt.pdf          # Đề bài Bài tập lớn (PDF)
-├── technical-report.pdf           # Báo cáo hoàn chỉnh (PDF)
-└── README.md
+
+## Project 2: Monte Carlo Pi Estimation (`individual-monte-carlo`)
+
+Estimates `pi` using Monte Carlo sampling in both **MIPS Assembly** (`Estimate_Pi_MonteCarlo.asm`, `Mn_2313946.asm`) and **C++** (`Estimate_Pi_MonteCarlo.cpp`), accompanied by `PI.txt`, `individual-prompt.pdf`, and `individual-report.pdf`.
+
+## How to Run
+
+### MIPS Assembly (MARS 4.5)
+
+```bash
+git clone https://github.com/vophamk23/mips-assembly-computer-architecture.git
+cd mips-assembly-computer-architecture
+
+# Launch MARS 4.5 simulator (requires Java)
+java -jar Mars45.jar
 ```
 
-## 🧠 Mô tả kỹ thuật
+1. In MARS, open `ieee754-float-adder.asm` (ensure the desired `FLOAT2*.BIN` file is in the working directory as expected by the program).
+2. Assemble (`F3`) and run (`F5`).
 
-Chương trình thực hiện phép cộng 2 số thực định dạng **IEEE 754 single precision (`32-bit`)** mà **không sử dụng lệnh số thực FPU của MIPS** (`add.s`, `mul.s`, `cvt.s.w`...). Toàn bộ tính toán thực hiện bằng thao tác bit trên thanh ghi nguyên:
+### Python Input & Inspection Helpers (`alternative-version/input-tools/`)
 
-1. **Đọc file nhị phân** (`8 byte` chứa 2 số `float` `32-bit`) bằng `syscall` `13` (open), `14` (read), `16` (close).
-2. **Tách trường bit IEEE 754** (`1` bit dấu `S`, `8` bit số mũ `E` bias `127`, `23` bit phần trị `M` kèm bit ẩn `1`).
-3. **Căn chỉnh số mũ** để đưa hai toán hạng về cùng bậc.
-4. **Cộng/trừ phần trị (`mantissa`)** theo dấu của từng số hạng.
-5. **Chuẩn hóa kết quả**, cập nhật số mũ và ghép lại thành từ `32-bit` hoàn chỉnh.
-
-$$
-\text{Giá trị} = (-1)^S \times 1.M \times 2^{(E - 127)}
-$$
-
-## 🚀 Cách chạy trên MARS 4.5
-
-1. Mở `Mars45.jar` từ thư mục gốc.
-2. Mở tệp `ieee754-float-adder.asm`, biên dịch (`Assemble` / `F3`) và chạy (`Run` / `F5`) (đặt file `.BIN` trong cùng thư mục chạy, mặc định chương trình đọc `FLOAT25.BIN`).
-3. Để tạo hoặc kiểm tra file `FLOAT2.BIN`:
-   - Chạy `alternative-version/input-tools/ieee754-float-inspector.py` hoặc `generate-float2-bin.py`, hoặc
-   - Chạy `generate-float-input.asm` trực tiếp trong MARS.
-
-## 🔍 Tạo và kiểm tra file `FLOAT2.BIN` bằng Python
-
-```python
-import struct
-
-a = float(input("Nhap so thuc thu 1: "))
-b = float(input("Nhap so thuc thu 2: "))
-
-with open("FLOAT2.BIN", "wb") as f:
-    f.write(struct.pack("ff", a, b))
-
-with open("FLOAT2.BIN", "rb") as f:
-    x, y = struct.unpack("ff", f.read(8))
-print("A =", x, "B =", y, "Tong =", x + y)
+```bash
+python alternative-version/input-tools/generate-float2-bin.py
+python alternative-version/input-tools/ieee754-float-inspector.py
 ```
+
+### Individual Branch (Monte Carlo Pi)
+
+```bash
+git checkout individual-monte-carlo
+g++ -std=c++17 Estimate_Pi_MonteCarlo.cpp -o estimate_pi && ./estimate_pi
+```
+
+## Course Context
+
+Developed for **Computer Architecture** at **Ho Chi Minh City University of Technology (HCMUT)**.
